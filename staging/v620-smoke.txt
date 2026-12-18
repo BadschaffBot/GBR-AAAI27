@@ -1,0 +1,25 @@
+V620 ROCm smoke HT-3341 (LL-856b): FAILED at vllm import.
+Reason: vllm is not installed in /srv/storage/v620/venv-train on SchaffVault; this is not a ROCm torch failure. No smoke job was submitted because the required preflight did not pass.
+Source: Vault /srv/storage/v620/queue/logs/ht3341-v620-preflight-r2.log (job ht3341-v620-preflight-r2, exit 0)
+
+Real preflight output:
+heatguard pid=3395956 target=3395955 limit=88 cap=180W
+(null): No such file or directory
+model_dir /srv/storage/v620/models/Qwen2.5-14B-Instruct-AWQ exists=True
+file .gitattributes 1518
+file LICENSE 11343
+file README.md 6372
+file config.json 841
+file generation_config.json 243
+file merges.txt 1671839
+file model-00001-of-00003.safetensors 3988804408
+file model-00002-of-00003.safetensors 3968309440
+file model-00003-of-00003.safetensors 2023056736
+file model.safetensors.index.json 107402
+file tokenizer.json 7031645
+file tokenizer_config.json 7305
+file vocab.json 2776833
+model_dir_qwen14_matches ['Qwen2.5-14B-Instruct-AWQ', 'Qwen2.5-14B-Instruct-AWQ.hdd', 'sw4272-qwen3-14b-unsloth', 'sw4272-qwen3-14b-unsloth.hdd']
+torch 2.11.0+rocm7.2 hip 7.2.26015 cuda_avail True
+vllm_spec_found False
+vllm_import_failed ModuleNotFoundError No module named 'vllm'
