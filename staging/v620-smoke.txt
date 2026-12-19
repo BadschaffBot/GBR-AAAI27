@@ -28,6 +28,12 @@ vllm_import_failed ModuleNotFoundError No module named 'vllm'
 - /srv/storage/v620/venv-train: vllm import spec absent.
 - /srv/storage/v620/venv-train-fla: vllm import spec absent.
 - /srv/storage/v620/venv-train-cuda: vllm import spec absent; this is the CUDA-named environment, not a ROCm candidate.
-- Local v620q list could not read the Vault queue from this host (PermissionError on /srv/storage); the existing remote preflight-r2 log remains the source of the original failure output.
+- A direct local call to v620q.py list failed with PermissionError on /srv/storage. The supported v620q list wrapper connects to SchaffVault over SSH; the preflight-r2 log remains the source of the original failure output.
 
 Queue prerequisite before a smoke can be submitted: an existing Vault Python environment with a working ROCm-compatible vllm import must be available to the owner job, alongside the pinned model directory. The three existing training environments checked above do not meet this prerequisite. No package installation or smoke submission was performed.
+
+2026-12-19 read-only recheck of the three existing V620 Python environments:
+- /srv/storage/v620/venv-train: vllm_spec_found=False.
+- /srv/storage/v620/venv-train-fla: vllm_spec_found=False.
+- /srv/storage/v620/venv-train-cuda: vllm_spec_found=False; CUDA-named, not a ROCm candidate.
+- No existing environment located in this inventory can run the ROCm vLLM smoke. Do not submit the smoke until a ROCm-compatible vllm environment is available.
